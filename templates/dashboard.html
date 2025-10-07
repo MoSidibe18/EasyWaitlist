@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Waitlist</h2>
+<a href="{{ url_for('add_child') }}">Add New Child</a>
+<table>
+  <tr><th>Name</th><th>Age Group</th><th>Status</th><th>Confirm</th></tr>
+  {% for child in waitlist %}
+  <tr>
+    <td>{{ child.name }}</td>
+    <td>{{ child.age_group }}</td>
+    <td>{{ child.status }}</td>
+    <td><a href="{{ url_for('confirm', child_id=child.id) }}">Mark Confirmed</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
